@@ -98,6 +98,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Diego Fuentes',
             'email' => 'diego@alumnos.upla.cl',
             'password' => Hash::make('Diego2026!'),
+        ]);
 
         $perfil3 = $usuario3->perfil()->create([
             'nombre_completo' => 'Diego Fuentes',
