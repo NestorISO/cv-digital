@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | CV Digital</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="barra">
+        <a href="index.html" class="logo">CV<span>Digital</span></a>
+        <nav id="menu">
+            <a href="index.html">Inicio</a>
+            <a href="login.html" id="link-login">Iniciar sesión</a>
+            <a href="admin.html" id="link-panel" class="oculto">Mi panel</a>
+            <a href="#" id="link-salir" class="oculto">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <section class="portada">
+        <h1>Plataforma de Currículum Vitae Digital</h1>
+        <p>Somos un equipo de desarrollo web. Aquí puedes conocer el perfil profesional de cada integrante: su formación, habilidades, experiencia y proyectos.</p>
+    </section>
+
+    <main class="contenedor">
+        <h2 class="titulo-seccion">Nuestro equipo</h2>
+        <!-- Las tarjetas se crean con JavaScript (js/inicio.js) usando la API -->
+        <div id="tarjetas" class="grilla-tarjetas">
+            <p class="cargando">Cargando integrantes...</p>
+        </div>
+    </main>
+
+    <footer class="pie">Proyecto Final · Programación Web · 2026</footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/inicio.js"></script>
+</body>
+</html>

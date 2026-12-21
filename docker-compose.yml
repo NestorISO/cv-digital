@@ -1,0 +1,39 @@
+services:
+  # Servicio 1: la base de datos MySQL (contenedor independiente).
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: cv_digital
+      MYSQL_USER: cv_usuario
+      MYSQL_PASSWORD: cv_clave_local
+      MYSQL_ROOT_PASSWORD: root_clave_local
+    volumes:
+      # Volumen: los datos de MySQL se guardan fuera del contenedor.
+      # Así NO se pierden al reiniciar o recrear los contenedores.
+      - datos_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_clave_local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Servicio 2: la aplicación Laravel + Front-End con Apache.
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:80"        # http://localhost:8000 en tu computador -> puerto 80 del contenedor
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: db        # nombre del servicio de la base de datos
+      DB_PORT: 3306
+      DB_DATABASE: cv_digital
+      DB_USERNAME: cv_usuario
+      DB_PASSWORD: cv_clave_local
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  datos_mysql:

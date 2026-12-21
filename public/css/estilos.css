@@ -1,0 +1,248 @@
+/* =========================================================
+   estilos.css - Estilos de toda la plataforma
+   ========================================================= */
+
+/* Variables de colores: se cambian aquí y afectan a todo el sitio */
+:root {
+    --primario: #1f4e79;
+    --primario-claro: #e8f0f8;
+    --acento: #2e86de;
+    --texto: #222;
+    --gris: #666;
+    --fondo: #f4f6f9;
+    --blanco: #fff;
+    --peligro: #c0392b;
+    --exito: #1e8449;
+    --radio: 10px;
+    --sombra: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--texto);
+    background: var(--fondo);
+    line-height: 1.5;
+}
+
+a { color: var(--acento); }
+
+.oculto { display: none !important; }
+
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+/* ---------- Barra de navegación ---------- */
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 24px;
+    background: var(--primario);
+}
+
+.logo {
+    color: var(--blanco);
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+.logo span { color: #8ec5ff; }
+
+#menu a {
+    color: var(--blanco);
+    text-decoration: none;
+    margin-left: 18px;
+}
+#menu a:hover { text-decoration: underline; }
+
+/* ---------- Portada ---------- */
+.portada {
+    text-align: center;
+    padding: 56px 16px;
+    background: linear-gradient(135deg, var(--primario), var(--acento));
+    color: var(--blanco);
+}
+.portada h1 { margin: 0 0 12px; font-size: 2.2rem; }
+.portada p { max-width: 680px; margin: 0 auto; font-size: 1.1rem; }
+
+.titulo-seccion { text-align: center; color: var(--primario); }
+
+/* ---------- Tarjetas de integrantes (Grid responsivo) ---------- */
+.grilla-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.tarjeta {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 24px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+.tarjeta:hover { transform: translateY(-4px); }
+.tarjeta img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primario-claro);
+}
+.tarjeta h3 { margin: 12px 0 4px; }
+.titulo { color: var(--acento); font-weight: 600; margin: 0 0 8px; }
+
+/* ---------- Botones ---------- */
+.boton {
+    display: inline-block;
+    background: var(--acento);
+    color: var(--blanco);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+.boton:hover { opacity: 0.9; }
+.boton.chico { padding: 5px 10px; font-size: 0.85rem; }
+.boton.peligro { background: var(--peligro); }
+.boton.secundario { background: var(--gris); }
+
+/* ---------- Perfil individual ---------- */
+.volver { display: inline-block; margin-bottom: 16px; }
+
+.cabecera-perfil {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+.cabecera-perfil img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.cabecera-perfil h1 { margin: 0; color: var(--primario); }
+.contacto { color: var(--gris); }
+
+.grilla-cv {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+.bloque {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 20px 24px;
+}
+.bloque h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+    color: var(--primario);
+    border-bottom: 2px solid var(--primario-claro);
+    padding-bottom: 6px;
+}
+.ancho { grid-column: 1 / -1; }
+
+.lista { padding-left: 18px; margin: 0; }
+.lista li { margin-bottom: 10px; }
+.lista p { margin: 4px 0; }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; }
+.etiqueta {
+    background: var(--primario-claro);
+    color: var(--primario);
+    border-radius: 20px;
+    padding: 5px 12px;
+}
+.etiqueta small { color: var(--gris); }
+
+.vacio, .cargando { color: var(--gris); font-style: italic; }
+
+/* ---------- Login ---------- */
+.caja-login {
+    max-width: 380px;
+    margin: 40px auto;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.caja-login h1 { margin: 0; color: var(--primario); }
+.ayuda { color: var(--gris); }
+
+input, textarea, select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    margin-top: 4px;
+}
+
+.mensaje { min-height: 1em; margin: 8px 0; }
+.mensaje.error { color: var(--peligro); }
+.mensaje.exito { color: var(--exito); }
+
+/* ---------- Panel de administración ---------- */
+.tarjeta-panel {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+}
+.tarjeta-panel h2 { margin-top: 0; color: var(--primario); }
+
+.formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: end;
+}
+.formulario label { font-size: 0.9rem; color: var(--gris); }
+
+.botones { display: flex; gap: 8px; }
+
+.lista-admin { list-style: none; padding: 0; margin: 0 0 16px; }
+.lista-admin li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+.acciones { display: flex; gap: 6px; flex-shrink: 0; }
+
+.pie { text-align: center; color: var(--gris); padding: 24px; }
+
+/* ---------- Responsive: pantallas pequeñas (celulares) ---------- */
+@media (max-width: 700px) {
+    .grilla-cv, .formulario { grid-template-columns: 1fr; }
+    .cabecera-perfil { flex-direction: column; text-align: center; }
+    .portada h1 { font-size: 1.6rem; }
+    #menu a { margin: 0 12px 0 0; }
+    .lista-admin li { flex-direction: column; align-items: flex-start; }
+}

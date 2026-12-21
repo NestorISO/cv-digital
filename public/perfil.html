@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil | CV Digital</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="barra">
+        <a href="index.html" class="logo">CV<span>Digital</span></a>
+        <nav id="menu">
+            <a href="index.html">Inicio</a>
+            <a href="login.html" id="link-login">Iniciar sesión</a>
+            <a href="admin.html" id="link-panel" class="oculto">Mi panel</a>
+            <a href="#" id="link-salir" class="oculto">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <a href="index.html" class="volver">&larr; Volver al equipo</a>
+        <!-- El contenido del currículum se crea con JavaScript (js/perfil.js) -->
+        <div id="perfil">
+            <p class="cargando">Cargando perfil...</p>
+        </div>
+    </main>
+
+    <footer class="pie">Proyecto Final · Programación Web · 2026</footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/perfil.js"></script>
+</body>
+</html>

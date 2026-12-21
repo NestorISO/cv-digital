@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi panel | CV Digital</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="barra">
+        <a href="index.html" class="logo">CV<span>Digital</span></a>
+        <nav id="menu">
+            <a href="index.html">Inicio</a>
+            <a href="login.html" id="link-login">Iniciar sesión</a>
+            <a href="admin.html" id="link-panel" class="oculto">Mi panel</a>
+            <a href="#" id="link-salir" class="oculto">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <h1 id="saludo">Mi panel</h1>
+        <p class="ayuda">Aquí administras solo la información de tu propio currículum.
+            <a id="ver-mi-perfil" href="#">Ver mi perfil público &rarr;</a></p>
+
+        <p id="mensaje-panel" class="mensaje"></p>
+
+        <!-- 1. Datos principales del perfil -->
+        <section class="tarjeta-panel">
+            <h2>Datos del perfil</h2>
+            <form id="form-perfil" class="formulario">
+                <label>Nombre completo <input name="nombre_completo" required></label>
+                <label>Título profesional <input name="titulo"></label>
+                <label>Ruta o URL de la foto <input name="foto" placeholder="img/integrante1.svg"></label>
+                <label>Correo de contacto <input name="email_contacto" type="email"></label>
+                <label>Teléfono <input name="telefono"></label>
+                <label class="ancho">Descripción profesional <textarea name="descripcion" rows="3"></textarea></label>
+                <label class="ancho">Formación académica (una por línea) <textarea name="formacion" rows="3"></textarea></label>
+                <div class="botones ancho"><button type="submit" class="boton">Guardar perfil</button></div>
+            </form>
+        </section>
+
+        <!-- 2. Las secciones de cursos, habilidades, experiencias y proyectos
+                se crean con JavaScript (js/admin.js) -->
+        <div id="secciones"></div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
