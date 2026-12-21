@@ -91,7 +91,7 @@ Solo necesitas **Docker Desktop**. No hace falta instalar PHP, Composer ni Larav
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/TU_USUARIO/cv-digital.git
+git clone https://github.com/NestorISO/cv-digital.git
 cd cv-digital
 
 # 2. Construir las imágenes y levantar los contenedores
@@ -124,7 +124,7 @@ docker compose exec app php artisan route:list --path=api   # ver los endpoints
 
 | Integrante | Correo | Contraseña |
 |---|---|---|
-| Néstor Aliaga | nestor.aliaga@alumnos.upla.cl | Nestor2026! |
+| Néstor Aliaga | nestor.aliaga@alumnos.upla.cl | Nes2026! |
 | Camila Rojas | camila@alumnos.upla.cl | Camila2026! |
 | Diego Fuentes | diego@alumnos.upla.cl | Diego2026! |
 
@@ -165,7 +165,7 @@ Puedes usar **Thunder Client** (extensión de VS Code), **Postman** o `curl` des
 # 1. Login -> copiar el "token" de la respuesta
 curl -X POST http://localhost:8000/api/login \
   -H "Accept: application/json" -H "Content-Type: application/json" \
-  -d '{"email":"nestor@cvdigital.cl","password":"Nestor2026!"}'
+  -d '{"email":"nestor.aliaga@alumnos.upla.cl","password":"Nes2026!"}'
 
 # 2. Ruta protegida SIN token -> 401
 curl -H "Accept: application/json" http://localhost:8000/api/me
